@@ -44,6 +44,7 @@
   --warning-color: #e08a00;
   --danger-color: #a11e16;
   --transparent-dark-color: #111111da;
+  --beta-color: #aa8600;
 
   /* text colors */
   --text-color: #000000b3;
@@ -262,6 +263,14 @@ span.sm {
 
 .align-center {
   text-align: center;
+}
+
+.beta {
+  color: var(--beta-color);
+}
+
+.strikethrough {
+  text-decoration: line-through !important;
 }
 
 @media (min-width: 720px) {

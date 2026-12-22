@@ -31,24 +31,35 @@
   export let width = 'auto';
   export let align_items = 'center';
   export let gap = '0.5rem';
+  /**
+   * Renders a link instead of a button, for anything that goes to another page:
+   * it opens in a new tab, can be copied, works before JavaScript loads and
+   * reads as a link. A disabled one stays a button, since a link cannot be
+   * disabled.
+   */
+  export let href = undefined;
+
+  $: link = Boolean(href) && !disabled;
 
   onMount(() => {
     if (focus) element.focus();
   });
 </script>
 
-<button
+<svelte:element
+  this={link ? 'a' : 'button'}
+  href={link ? href : undefined}
   on:click
   bind:this={element}
-  class="unselectable"
+  class="btn unselectable"
   style:--align-items={align_items}
   style:--width={width}
   style:--height={height}
   style:--padding={padding}
   style:--margin={margin}
   style:--gap={gap}
-  {type}
-  {disabled}
+  type={link ? undefined : type}
+  disabled={link ? undefined : disabled}
   class:enabled-style={enabledStyle}
   class:strong-select={strongSelect}
   class:rounded
@@ -71,16 +82,19 @@
   aria-label={label}
 >
   <slot />
-</button>
+</svelte:element>
 
 <style>
-  button {
+  .btn {
     display: inline-flex;
     align-items: var(--align-items);
     justify-content: center;
     gap: var(--gap);
     cursor: pointer;
     border-style: none;
+    /* For the <a>: buttons already size this way and have no underline. */
+    box-sizing: border-box;
+    text-decoration: none;
     width: var(--width);
     min-height: var(--height);
     --color: var(--text-color);
@@ -94,27 +108,27 @@
     padding: var(--padding);
   }
 
-  button.strong {
+  .btn.strong {
     font-weight: 600;
     font-size: 0.9rem;
   }
 
-  button.rounded {
+  .btn.rounded {
     border-radius: 6px;
   }
 
-  button.border {
+  .btn.border {
     border-width: 2px;
     border-style: solid;
   }
 
-  button.ascolumn {
+  .btn.ascolumn {
     --padding: 0.7rem !important;
     flex-direction: column;
     gap: 0rem;
   }
 
-  button.ascolumn {
+  .btn.ascolumn {
     border-color: var(--bg-color);
     border-top-width: 0px;
     border-right-width: 0px;
@@ -122,109 +136,109 @@
     border-left-width: 0.3rem;
   }
 
-  button.xsmall {
+  .btn.xsmall {
     font-size: x-small;
   }
 
-  button.flexgrow {
+  .btn.flexgrow {
     flex-grow: 1;
     flex-basis: 0;
   }
 
-  button.selected {
+  .btn.selected {
     border-color: var(--primary-color);
     filter: brightness(var(--selection-brightness));
     transition-duration: 0.4s;
     cursor: auto;
   }
 
-  button.selected.strong-select {
+  .btn.selected.strong-select {
     font-weight: 600;
   }
 
-  button:not(.selected):not(.nohover):not(:disabled):hover {
+  .btn:not(.selected):not(.nohover):not(:disabled):hover {
     filter: brightness(var(--hover-brightness));
     transition-duration: 0.2s;
   }
 
-  button.blendin {
+  .btn.blendin {
     --bg-color: auto;
     --color: auto;
     --selection-brightness: 130%;
     --hover-brightness: 125%;
   }
 
-  button.blendin.selected {
+  .btn.blendin.selected {
     filter: none;
     background-color: rgba(0, 0, 0, 0.1) !important;
     transition-duration: 0.2s;
     cursor: auto;
   }
 
-  button.blendin:not(.selected):not(.nohover):not(:disabled):hover {
+  .btn.blendin:not(.selected):not(.nohover):not(:disabled):hover {
     background-color: rgba(0, 0, 0, 0.05);
     transition-duration: 0.2s;
   }
 
-  button.primary:not(.light) {
+  .btn.primary:not(.light) {
     --bg-color: var(--primary-color);
     --color: var(--text-light-opaque-color);
     --selection-brightness: 130%;
     --hover-brightness: 125%;
   }
 
-  button.primary.light {
+  .btn.primary.light {
     --border-color: var(--primary-color);
   }
 
-  button.positive:not(.light) {
+  .btn.positive:not(.light) {
     --bg-color: var(--positive-color);
     --color: var(--text-light-opaque-color);
     --selection-brightness: 130%;
     --hover-brightness: 125%;
   }
 
-  button.positive.light {
+  .btn.positive.light {
     --border-color: var(--positive-color);
   }
 
-  button.basic {
+  .btn.basic {
     --bg-color: var(--basic-color);
     --color: var(--text-light-opaque-color);
     --selection-brightness: 125%;
     --hover-brightness: 110%;
   }
 
-  button.dark {
+  .btn.dark {
     --bg-color: #333;
     --color: var(--text-light-opaque-color);
     --selection-brightness: 125%;
     --hover-brightness: 110%;
   }
 
-  button.danger:not(.light) {
+  .btn.danger:not(.light) {
     --bg-color: var(--danger-color);
     --color: var(--text-light-opaque-color);
     --selection-brightness: 130%;
     --hover-brightness: 120%;
   }
 
-  button.danger.light {
+  .btn.danger.light {
     --color: var(--danger-color);
     --border-color: var(--danger-color);
   }
 
-  button:disabled {
+  .btn:disabled {
     --hover-brightness: 100%;
     cursor: default;
   }
 
-  button:not(.selected):not(.enabled-style):disabled {
+  .btn:not(.selected):not(.enabled-style):disabled {
     color: var(--disabled-color);
     border-color: var(--disabled-color);
   }
 
-  button:focus {
+  .btn:focus {
     outline-color: var(--primary-color) !important;
   }
 

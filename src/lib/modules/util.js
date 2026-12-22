@@ -10,3 +10,7 @@ export function bufferToBase64(buffer, { url } = { url: false }) {
 export function base64ToBase64Url(input) {
   return input.replace(/\//g, '_').replace(/\+/g, '-').replace(/=+$/, '');
 }
+
+export function slugify(str = '') {
+  return str.toLowerCase().replace(/ /g, '-').replace(/\./g, '');
+}
