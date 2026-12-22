@@ -39,15 +39,19 @@ The encryption keys are generated and stored securely on your device, never tran
 ## Benefits of Account-Wide E2EE
 
 ### Complete Privacy Protection
+
 Your personal notes, custom labels, and other sensitive fields remain completely private. No one, not even Privacy Portal, can read your encrypted content. This is particularly valuable for privacy aliases where you might store sensitive contextual information, and will extend to future features that handle sensitive data.
 
 ### Zero Trust Architecture
+
 With E2EE, you don't need to trust our servers with your sensitive data. The encryption happens on your device, and you control the keys. This aligns with the principle of "trust but verify", or in this case, "encrypt and verify."
 
 ### Regulatory Compliance
+
 For users in highly regulated industries or with strict privacy requirements, E2EE provides an additional layer of protection that helps meet compliance standards without sacrificing functionality.
 
 ### Future-Proof Privacy
+
 As Privacy Portal grows, your E2EE setup will automatically protect new sensitive fields we add, ensuring your privacy remains intact as new features are introduced.
 
 ## Getting Started with E2EE

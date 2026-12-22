@@ -10,8 +10,9 @@
   import Portal from '$lib/components/svg/Portal.svelte';
   import config from '$lib/modules/config';
   import { onMount } from 'svelte';
-  import Pricing from './Pricing.svelte';
   import MastodonLogo from '$lib/components/brandIcons/MastodonLogo.svelte';
+  import Pricing from '$lib/components/pricing/Pricing.svelte';
+  import Section from '$lib/components/common/Section.svelte';
 
   export let meta = config.meta;
 
@@ -156,7 +157,9 @@
   {/await}
 {/if}
 
-<Pricing />
+<Section id="pricing" column align_items="center" bgColor="var(--landing-outer-bg-color)" color="var(--text-color)" padding="4rem max(1rem, 5vw)" gap="3rem">
+  <Pricing product="core" />
+</Section>
 
 {#if lazyFAQs}
   {#await lazyFAQs then { default: FAQs }}

@@ -8,7 +8,6 @@
   import CheckIcon from '$lib/components/materialIcons/CheckIcon.svelte';
   import config from '$lib/modules/config';
   import IntegrationOptions from './IntegrationOptions.svelte';
-  import OAuthPricing from './OAuthPricing.svelte';
   import PrivacyProtection from './PrivacyProtection.svelte';
   import Benefits from './Benefits.svelte';
   import FaQs from './FAQs.svelte';
@@ -26,6 +25,7 @@
   import { goto } from '$app/navigation';
   import { DOCS_URL, SIGNUP_URL } from '$lib/modules/constants';
   import Cube from '$lib/components/effects/Cube.svelte';
+  import Pricing from '$lib/components/pricing/Pricing.svelte';
 
   export let meta = config.meta;
 </script>
@@ -131,10 +131,9 @@
 </Section>
 
 <Section id="pricing" column align_items="center" bgColor="var(--landing-outer-bg-color)" color="var(--text-color)" padding="4rem max(1rem, 5vw)" gap="3rem">
-  <FlexContainer justify_content="center" textCentered>
-    <h2 class="no-margin">Flexible and Transparent Pricing.</h2>
-  </FlexContainer>
-  <OAuthPricing />
+  <Pricing product="sso">
+    <svelte:fragment slot="heading">Flexible and Transparent Pricing.</svelte:fragment>
+  </Pricing>
 </Section>
 
 <hr class="no-margin" />
